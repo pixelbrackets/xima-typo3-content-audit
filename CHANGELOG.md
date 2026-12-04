@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Bugfix: Only list and count images whose metadata the user may edit in image widget
+
 ## [1.9.0] - 2026-11-02
 
 - Feature: Add widget for searches without results (indexed_search)
