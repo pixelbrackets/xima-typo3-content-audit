@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Bugfix: Check access of content elements in recent changes widget against their page
 - Bugfix: Only list and count images whose metadata the user may edit in image widget
 
 ## [1.9.0] - 2026-11-02

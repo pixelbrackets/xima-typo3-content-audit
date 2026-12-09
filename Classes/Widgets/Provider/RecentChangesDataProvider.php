@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Xima\XimaTypo3ContentAudit\Widgets\Provider;
 
 use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Dashboard\Widgets\ListDataProviderInterface;
 use Xima\XimaTypo3ContentAudit\Service\PagePreviewUrlProvider;
 
@@ -46,7 +47,8 @@ class RecentChangesDataProvider implements ListDataProviderInterface
         // Check if user has access to edit the page (also covers content elements on that page)
         $accessibleRecords = [];
         foreach ($matchingRecords as $record) {
-            if (!$GLOBALS['BE_USER']->doesUserHaveAccess($record, 2)) { // 2 = edit page
+            // Content elements carry their own uid, so check the page they are on
+            if (!$GLOBALS['BE_USER']->doesUserHaveAccess(['uid' => $record['pageUid']] + $record, Permission::PAGE_EDIT)) {
                 continue;
             }
             $accessibleRecords[] = $record;
