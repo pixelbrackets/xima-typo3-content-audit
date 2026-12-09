@@ -1,9 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [1.9.1] - 2026-12-09
 
-- Bugfix: Check access of content elements in recent changes widget against their page
-- Bugfix: Only list and count images whose metadata the user may edit in image widget
+- Bugfix: Check access of content elements against their page
+- Bugfix: Only list and count images whose metadata the user may edit
 
 ## [1.9.0] - 2026-11-02
 
